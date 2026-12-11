@@ -7,253 +7,306 @@
 * This is how I write CSS. Deal with it.
 *
 */
-@import url('https://fonts.googleapis.com/css?family=Noto+Serif:700i|Roboto');
-@import url(https://fonts.googleapis.com/css?family=EB+Garamond|Cardo:400italic);
-
 
 body {
-    margin: 0;
-    background-color: #5774b8;
-
+	margin: 0;
+	text-align: center;
+	font-family: 'Roboto', Arial, sans-serif;
+	color: #ccc;
+	background: #3399ff;
 }
 
+/* Sections are toggled with the hidden attribute, so it always wins. */
+[hidden] {
+	display: none !important;
+}
 
-.sandbox-correct-pronounciation {
-  padding: 10em 0 10em 0;
+a {
+	color: #fff;
+	text-decoration: none;
+}
+
+a:hover, a:focus {
+	color: #999;
+}
+
+:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+h1, h2, h3 {
+	font-family: 'Noto Serif', Georgia, serif;
 }
 
 .heading-correct-pronounciation {
-
-  margin: auto;
-  text-align: center;
-  position: relative;
+	margin: auto;
+	text-align: center;
+	position: relative;
 }
-
 
 h1 {
-  color: #fff;
-  font-family: 'Cardo', serif;
-  font-size: 1.5em;
-  font-weight: normal;
-  font-style: italic;
-  letter-spacing: 0.1em;
-  line-height: 2.2em;
+	color: #fff;
+	font-size: 1.5em;
+	font-weight: normal;
+	font-style: italic;
+	letter-spacing: 0.1em;
+	line-height: 2.2em;
 }
 
-em {
-  font-family: 'EB Garamond', serif;
-  font-size: 3.5em;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  display: block;
-  font-style:normal;
-  padding-top: 0.1em;
-  text-shadow: 0.07em 0.07em 0 rgba(0,0,139 ,1 );
-  
-  &::before, &::after {
-  content: "ยง";
-  display: inline-block;
-  -webkit-transform: rotate(90deg);
-  -moz-transform: rotate(90deg);
-  -o-transform: rotate(90deg);
-  -ms-transform: rotate(90deg);
-  transform: rotate(90deg);
+.heading-correct-pronounciation em {
+	font-family: 'EB Garamond', serif;
+	font-size: 3.5em;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	display: block;
+	font-style: normal;
+	padding-top: 0.1em;
+	text-shadow: 0.07em 0.07em 0 #00008b;
+}
+
+.heading-correct-pronounciation em::before,
+.heading-correct-pronounciation em::after {
+	content: "ยง";
+	display: inline-block;
+	-webkit-transform: rotate(90deg);
+	transform: rotate(90deg);
 	opacity: 0.2;
-  margin: 0 0.6em;
-  font-size: 0.5em;
+	margin: 0 0.6em;
+	font-size: 0.5em;
 }
 
+.alert {
+	padding-top: 20px;
+	font-size: 17px;
 }
 
-
-.bottom {
-  font-size: 1.5em;
-  letter-spacing: 0.07em;
-  font-size: 1em;
-  display: block;
+.walkingbug {
+	-webkit-appearance: none;
+	appearance: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	transition: all 0.5s ease;
+	position: fixed;
+	background: url('pixels/icon.png') center no-repeat;
+	background-size: 60px 60px;
+	height: 60px;
+	width: 60px;
+	bottom: -20px;
+	left: 0;
+	z-index: 9;
+	animation: 25s infinite walk;
+	animation-delay: 5s;
 }
 
-
-body{
-	text-align:center;
-	font-family:'Roboto', Arial;
-	color:#ccc;
-	background:#3399ff;
+@keyframes walk {
+	0%   { left: 0; bottom: -30px; }
+	40%  { left: calc(100% - 60px); bottom: -20px; }
+	45%  { left: 0; bottom: -30px; }
+	100% { left: 0; bottom: -30px; }
 }
 
-ul{
-	list-style-type:none;
-	margin-left:-2.5em;
+.walkingbug:hover {
+	bottom: -30px;
 }
 
-ul li{
-	margin-top:10px;
-}
-
-a{
-	color:#fff;
-	text-decoration:none;
-}
-
-a:hover, a:focus{
-	color:#999;
-}
-
-h1, h2, h3{
-	font-family:Noto Serif, Georgia, Arial;
-}
-
-.alert{
-	padding-top:20px;
-	font-size:17px;
-}
-
-.walkingbug{
-	transition:all 0.5s ease;
-	position:fixed;
-	background:url('pixels/icon.png') center no-repeat;
-	background-size:60px 60px;
-	height:60px;
-	width:60px;
-	bottom:-20px;
-	z-index:9;
-	left:0px;
-	animation:25s infinite walk;
-	animation-delay:5s;
-}
-
-@keyframes walk{
-	0% {left:0px;bottom:-30px;}
-	40% {left:900px;}
-	45%{left:0px;bottom:}
-	100% {left:0px;-10px;}
-}
-
-.walkingbug:hover{
-	bottom:-30px;
-}
-
-.main{
-	margin-right:auto;
-	margin-left:auto;
-	width:60%;
-	background:#333;
-	position:absolute;
-	top:20px;
-	left:0px;
-	right:0px;
-	min-height:90vh;
-	box-shadow:5px 5px 100px #000;
-	padding:10px 10px 40px 10px;
-}
-
-@media only screen
-and (min-device-width : 320px)
-and (max-device-width : 480px) {
-	.main{
-		width:90%;
+@media (prefers-reduced-motion: reduce) {
+	.walkingbug {
+		animation: none;
+		transition: none;
 	}
 }
 
-@media only screen
-and (min-device-width : 768px)
-and (max-device-width : 1024px) {
-	.main{
-		width:90%;
+.main {
+	box-sizing: border-box;
+	margin-right: auto;
+	margin-left: auto;
+	width: 60%;
+	background: #333;
+	position: absolute;
+	top: 20px;
+	left: 0;
+	right: 0;
+	min-height: 90vh;
+	box-shadow: 5px 5px 100px #000;
+	padding: 10px 10px 40px 10px;
+}
+
+@media (max-width: 1024px) {
+	.main {
+		width: 90%;
 	}
 }
 
-#front{
-	padding-top:95px;
-	height:60vh;
-	opacity:0.7;
-	background:url('pixels/wall.jpg') center no-repeat;
+@media (max-width: 600px) {
+	.main {
+		width: 100%;
+		top: 0;
+		box-shadow: none;
+	}
 }
 
-#front:hover{
-	opacity:1;
+#front {
+	padding-top: 95px;
+	height: 60vh;
+	opacity: 0.7;
+	background: url('pixels/wall.jpg') right top no-repeat;
+	background-size: cover;
 }
 
-#posts{
-	width:80%;
-	margin-right:auto;
-	margin-left:auto;
+#front:hover {
+	opacity: 1;
 }
 
-#posts a{
-	border-bottom:1px dotted #fff;
+#posts,
+#searches {
+	width: 80%;
+	margin-right: auto;
+	margin-left: auto;
 }
 
-.title{
-	color:#fff;
-	margin-top:70px;
+#posts {
+	padding-top: 10px;
 }
 
-.info{
-	font-size:13px;
-	padding:4px 8px 4px 8px;
-	background:#fff;
-	color:#333;
+#searches {
+	padding-top: 30px;
 }
 
-.post{
-	color:#fff;
+#posts a,
+#search-pane a {
+	border-bottom: 1px dotted #fff;
 }
 
-.divider{
-	width:70%;
+.title {
+	color: #fff;
+	margin-top: 70px;
 }
 
-.lever{
-	cursor:pointer;
-	font-weight:bold;
-	display:inline-block;
+.info {
+	font-size: 13px;
+	padding: 4px 8px 4px 8px;
+	background: #fff;
+	color: #333;
 }
 
-::selection{
-	background:#333;
-	color:#fff;
+.post {
+	color: #fff;
+	overflow-wrap: break-word;
 }
 
-#tag{
-	text-align:center;
-	background:#999;
-	border:none;
-	padding:10px;
-	color:#404040;
-	font:18px roboto;
-	margin-right:5px;
-	border-radius:5px;
-	box-shadow:inset 1px 2px 10px #000;
-	width:50%;
-	transition:all 0.2s ease;
+.post img {
+	max-width: 100%;
+	height: auto;
 }
 
-#tag:focus{
-	outline:none;
-	background:#d9d9d9;
-	font-weight:bold;
-	width:70%;
+#posts ul,
+#search-pane ul {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
 }
 
-#searches{
-	width:80%;
-	margin-right:auto;
-	margin-left:auto;
-	padding-top:30px;
+#posts ul li,
+#search-pane ul li {
+	margin-top: 10px;
 }
 
-#stuffs{
-	padding:30px;
+.post code {
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	padding: 1px 5px;
+	border-radius: 4px;
 }
 
-.wlink{
-	padding:10px;
-	display:inline-block;
-	margin:10px;
-	outline:2px solid cyan;
+.post blockquote {
+	margin: 20px auto;
+	padding: 10px 20px;
+	border-left: 3px solid #3399ff;
+	background: rgba(255, 255, 255, 0.06);
+	text-align: left;
+	color: #ddd;
+	font-style: italic;
 }
 
-#mores{
-	padding-top:30px;
+.divider {
+	width: 70%;
+	border: 0;
+	border-top: 1px solid #555;
+}
+
+.lever {
+	cursor: pointer;
+	font-weight: bold;
+	display: inline-block;
+}
+
+::selection {
+	background: #3399ff;
+	color: #fff;
+}
+
+#tag {
+	text-align: center;
+	background: #999;
+	border: none;
+	padding: 10px;
+	color: #404040;
+	font-family: 'Roboto', Arial, sans-serif;
+	font-size: 18px;
+	margin-right: 5px;
+	border-radius: 5px;
+	box-shadow: inset 1px 2px 10px #000;
+	width: 50%;
+	transition: all 0.2s ease;
+}
+
+#tag:focus {
+	outline: none;
+	background: #d9d9d9;
+	font-weight: bold;
+	width: 70%;
+}
+
+#tag:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.search-button {
+	cursor: pointer;
+	background: #999;
+	border: none;
+	padding: 10px 16px;
+	color: #333;
+	font-family: 'Roboto', Arial, sans-serif;
+	font-size: 15px;
+	border-radius: 5px;
+	transition: background 0.2s ease;
+}
+
+.search-button:hover {
+	background: #ccc;
+}
+
+#search-pane {
+	padding-bottom: 20px;
+}
+
+#stuffs {
+	padding: 30px;
+}
+
+.wlink {
+	padding: 10px;
+	display: inline-block;
+	margin: 10px;
+	outline: 2px solid cyan;
+}
+
+#mores {
+	padding-top: 30px;
 }

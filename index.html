@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="The Hobbit Holes — a blog built on plain JavaScript and a posts array.">
+	<title>The Hobbit Holes</title>
+	<link rel="icon" href="concept/pixels/favicon.png" type="image/png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital@1&family=EB+Garamond&family=Noto+Serif:ital,wght@1,700&family=Roboto&display=swap">
+	<link rel="stylesheet" href="concept/concept.css">
+	<script src="concept/post.js" defer></script>
+	<script src="concept/main.js" defer></script>
+</head>
+<body>
+	<button type="button" class="walkingbug" id="walkingbug" aria-label="Hide the ghost" title="Hide the ghost"></button>
+
+	<div class="main">
+		<div class="top">
+			<a href="#" class="lever">
+				<h1 class="heading heading-correct-pronounciation">
+					The
+					<em>Hobbit</em>
+					Holes
+				</h1>
+			</a>
+		</div>
+		<hr class="divider">
+
+		<nav class="menu" aria-label="Sections">
+			<a href="#post" class="lever">posts</a> \ <a href="#stuff" class="lever">stuffs</a> \ <a href="#search" class="lever">search</a> \ <a href="#more" class="lever">more!</a>
+		</nav>
+		<hr class="divider">
+
+		<div id="front"></div>
+
+		<div id="posts" hidden></div>
+
+		<div id="stuffs" hidden>
+			<h3>stuffs</h3>
+			<p>You can post links of some of your works here</p>
+			<!-- add href="https://…" to turn one into a real link -->
+			<a class="wlink">Ref Link #1</a>
+			<a class="wlink">Ref Link #2</a>
+			<a class="wlink">Ref Link #3</a>
+			<a class="wlink">Ref Link #4</a>
+		</div>
+
+		<div id="searches" hidden>
+			<h3>search posts</h3>
+			<form id="search-form" role="search">
+				<input type="search" id="tag" name="tag" placeholder="some words..."
+					autocomplete="off" aria-label="Search posts" aria-controls="search-pane">
+				<button type="submit" class="search-button">search</button>
+			</form>
+			<div id="search-pane" aria-live="polite"></div>
+		</div>
+
+		<div id="mores" hidden>
+			<h3>more!</h3>
+			<p>Some social links or formal blogs etc...</p>
+			<a class="wlink">little less casual blog</a>
+		</div>
+
+		<noscript>
+			<h2 style="width:65%;margin:100px auto auto auto;">your javascript is disabled, mind enabling it?</h2>
+		</noscript>
+	</div>
+</body>
+</html>
