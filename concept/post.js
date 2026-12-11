@@ -1,7 +1,11 @@
 /****************************************************************************************************************************
 *
 * These are some example posts.
+*
+* Format - { "title": "...", "date": "23 May, 2017", "tag": "one word", "content": "<p>html here</p>" }
+*
 * HTML formatting is possible but may require little precuation like double quotes etc. Solution? Use escape sequences!
+* Posts are sorted newest first, so a new entry can go anywhere in this array.
 *
 *****************************************************************************************************************************/
 
@@ -22,7 +26,7 @@ var posts = [
 	"title": "What I am listening",
 	"date": "19 May, 2017",
 	"tag": "leisure",
-	"content": "<p>Some songs I have been listening lately. <ul><li><a href='https://www.youtube.com/watch?v=3kaUvGSLMew'>One More Light</a><li><a href='https://www.youtube.com/watch?v=JiCHPjrlUzk'>Talking to Myself</a><li><a href='https://www.youtube.com/watch?v=ivSihne3rO8'>Halfway Right</a><li><a href='https://www.youtube.com/watch?v=M5Ni_LskhFc'>Sharp Edges</a></ul></p>Over and out!"
+	"content": "<p>Some songs I have been listening lately.</p><ul><li><a href='https://www.youtube.com/watch?v=3kaUvGSLMew'>One More Light</a></li><li><a href='https://www.youtube.com/watch?v=JiCHPjrlUzk'>Talking to Myself</a></li><li><a href='https://www.youtube.com/watch?v=ivSihne3rO8'>Halfway Right</a></li><li><a href='https://www.youtube.com/watch?v=M5Ni_LskhFc'>Sharp Edges</a></li></ul><p>Over and out!</p>"
 },
 {
 	"title": "Watching this bug'ere? The blue one",
